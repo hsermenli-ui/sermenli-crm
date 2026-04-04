@@ -1,3 +1,4 @@
+export const dynamic = 'force-dynamic';
 import { prisma } from "@/lib/prisma";
 import CustomerList from "@/components/customers/CustomerList";
 import Link from "next/link";
