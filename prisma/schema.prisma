@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model Customer {
+  id              String             @id @default(cuid())
+  ad              String
+  soyad           String
+  tc_kimlik       String             @unique
+  telefon         String
+  email           String?            @unique
+  dogum_tarihi    DateTime?
+  sehir           String?
+  adres           String?
+  cocuk_var_mi    Boolean            @default(false)
+  cocuk_sayisi    Int?
+  cocuk_bilgileri String?
+  notlar          String?
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+  products        InsuranceProduct[]
+}
+enum UrunTipi {
+  BES
+  Hayat
+  Saglik
+  Trafik
+  Kasko
+}
+model InsuranceProduct {
+  id               String   @id @default(cuid())
+  customerId       String
+  urun_tipi        UrunTipi
+  police_no        String
+  baslangic_tarihi DateTime
+  bitis_tarihi     DateTime
+  prim_tutari      Float
+  sirket_adi       String
+  toplam_teminat   Float?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  customer         Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+}
